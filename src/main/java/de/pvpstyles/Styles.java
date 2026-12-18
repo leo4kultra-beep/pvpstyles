@@ -4,6 +4,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.File;
 import java.nio.file.*;
 import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 public final class Styles {
     public static final Style VANILLA = new Style("vanilla", "Vanilla", 0x8A8A9A, 0, 1, 1, false, false, null);
@@ -35,11 +37,61 @@ public final class Styles {
     /** Eigene Packs: .minecraft/config/pvpstyles/own/<Name>/assets/minecraft/textures/... */
     public static List<Style> own() {
         List<Style> r = new ArrayList<>();
-        Path dir = FabricLoader.getInstance().getConfigDir().resolve("pvpstyles/own");
-        File[] kids = dir.toFile().listFiles(File::isDirectory);
-        if (kids == null) { dir.toFile().mkdirs(); return r; }
-        for (File k : kids) r.add(new Style("own:" + k.getName(), k.getName(), 0x55FFAA, 0, 1, 1, false, false, k.toPath()));
+        Path configDir = FabricLoader.getInstance().getConfigDir().resolve("pvpstyles/own");
+        Path gamePacks = FabricLoader.getInstance().getGameDir().resolve("resourcepacks");
+        Path imported = FabricLoader.getInstance().getConfigDir().resolve("pvpstyles/imported");
+        try {
+            Files.createDirectories(configDir);
+            Files.createDirectories(gamePacks);
+            Files.createDirectories(imported);
+            // Make installed ZIP resource packs available as selectable per-item styles.
+            try (var files = Files.list(gamePacks)) {
+                for (Path pack : files.filter(p -> p.toString().toLowerCase(Locale.ROOT).endsWith(".zip")).toList()) {
+                    Path out = imported.resolve(pack.getFileName().toString().replaceAll("(?i)\\.zip$", ""));
+                    if (!Files.isDirectory(out)) extractPack(pack, out);
+                }
+            }
+        } catch (Exception ignored) {}
+        Set<Path> roots = new LinkedHashSet<>();
+        roots.add(configDir);
+        roots.add(gamePacks);
+        roots.add(imported);
+        for (Path root : roots) {
+            File[] kids = root.toFile().listFiles(File::isDirectory);
+            if (kids == null) continue;
+            for (File k : kids) {
+                Path textureRoot = k.toPath();
+                // Resource packs can either contain assets/ directly or a single wrapper folder.
+                if (!Files.isDirectory(textureRoot.resolve("assets/minecraft/textures"))) {
+                    File[] nested = textureRoot.toFile().listFiles(File::isDirectory);
+                    if (nested != null) for (File n : nested) {
+                        if (Files.isDirectory(n.toPath().resolve("assets/minecraft/textures"))) { textureRoot = n.toPath(); break; }
+                    }
+                }
+                if (Files.isDirectory(textureRoot.resolve("assets/minecraft/textures"))) {
+                    final Path packRoot = textureRoot;
+                    String id = "own:" + root.getFileName() + ":" + k.getName();
+                    boolean duplicate = r.stream().anyMatch(x -> x.ownRoot.equals(packRoot));
+                    if (!duplicate) r.add(new Style(id, k.getName(), 0x55FFAA, 0, 1, 1, false, false, packRoot));
+                }
+            }
+        }
         return r;
+    }
+
+    private static void extractPack(Path zip, Path destination) {
+        try (ZipInputStream in = new ZipInputStream(Files.newInputStream(zip))) {
+            ZipEntry entry;
+            while ((entry = in.getNextEntry()) != null) {
+                Path out = destination.resolve(entry.getName()).normalize();
+                if (!out.startsWith(destination.normalize())) continue;
+                if (entry.isDirectory()) Files.createDirectories(out);
+                else {
+                    Files.createDirectories(out.getParent());
+                    Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        } catch (Exception ignored) {}
     }
     public static List<Style> all() { List<Style> l = new ArrayList<>(BUILTIN); l.addAll(own()); return l; }
 

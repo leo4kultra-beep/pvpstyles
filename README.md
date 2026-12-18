@@ -1,18 +1,18 @@
-# PvP Styles (Fabric, Minecraft 1.21.11)
+# PvP Styles 1.1.0 (Fabric / Minecraft 1.21.11)
 
-Taste **P** -> Menue -> Kategorie, Ding und Style waehlen -> **Anwenden**.
-Die Mod schreibt ein Resource Pack nach `resourcepacks/pvpstyles_active`, aktiviert es ganz oben und laedt die Texturen neu.
+## Änderungen in dieser Arbeitsversion
+- Größeres, neu gestaltetes Auswahlmenü mit dunklem Navy-Layout, Akzentfarben, Kategorien, Item-Icons und separater Vorschaufläche.
+- Bestehende PvP-Style-Auswahl und Anwenden-Funktionen bleiben erhalten.
+- Eigene Textur-Styles werden weiterhin pro Target angeboten.
+- Zusätzlich werden entpackte Resource-Packs aus `.minecraft/resourcepacks/` erkannt.
+- ZIP-Resource-Packs aus `.minecraft/resourcepacks/` werden beim ersten Scan nach `config/pvpstyles/imported/` entpackt und ihre passenden Minecraft-Texturen werden als auswählbare Einzel-Styles angeboten.
+- Eigene Packs können weiterhin in `config/pvpstyles/own/<Packname>/assets/minecraft/textures/` abgelegt werden.
 
-## Bauen
-1. Java 21 installieren.
-2. In `gradle.properties` die Versionen von https://fabricmc.net/develop/ (MC 1.21.11) eintragen.
-3. `gradle build` (oder `./gradlew build`, falls du den Wrapper aus der Fabric-Vorlage kopierst).
-4. Fertige Mod: `build/libs/pvpstyles-1.0.0.jar` -> in `.minecraft/mods` zusammen mit der Fabric API.
+## Öffnen
+Im Spiel **P** drücken. Pack auswählen und anwenden. Die Mod erzeugt weiterhin `resourcepacks/pvpstyles_active` und lädt die Resource Packs neu.
 
-## Eigene Texturpacks als Styles
-Ordner anlegen: `.minecraft/config/pvpstyles/own/<Packname>/assets/minecraft/textures/...`
-Alles, was darin zu einem Target passt (z.B. `entity/end_crystal/end_crystal.png`), taucht im Menue als Style auf.
+## Noch nicht in dieser Arbeitsversion enthalten
+Drop-Delay/Item-Schutz mit Q, Kill-/Death-Animationen, Custom Skies, Gegner-Totem-Counter und Hit-Color-Effekte sind noch nicht implementiert. Diese benötigen zusätzliche Client-Hooks bzw. Rendering- und Netzwerk-Logik; die sichtbaren Menüpunkte allein wären keine funktionierende Umsetzung.
 
-## Neue Targets / Styles
-- Targets: `Targets.java` (Texturpfade stehen dort).
-- Farb-Styles: `Styles.java` (eine Zeile pro Style).
+## Build
+Java 21 und Gradle werden benötigt: `gradle build`. Die fertige Datei liegt danach in `build/libs/`. In dieser Umgebung war kein Gradle-Programm und kein Netzwerkzugriff zum Nachladen der Build-Tools vorhanden; diese Version konnte daher hier nicht kompiliert oder im Spiel getestet werden.
