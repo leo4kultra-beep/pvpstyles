@@ -25,7 +25,7 @@ public final class Targets {
     }
 
     static {
-        add("crystal", "Crystal PvP", "End Crystal", Items.END_CRYSTAL, "entity/end_crystal/end_crystal");
+        add("crystal", "Crystal PvP", "End Crystal", Items.END_CRYSTAL, "entity/end_crystal/end_crystal", "item/end_crystal");
         add("obsidian", "Crystal PvP", "Obsidian", Items.OBSIDIAN, "block/obsidian");
         add("anchor", "Crystal PvP", "Respawn Anchor", Items.RESPAWN_ANCHOR,
                 "block/respawn_anchor_top", "block/respawn_anchor_top_off", "block/respawn_anchor_bottom",
