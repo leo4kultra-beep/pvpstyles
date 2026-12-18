@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpstyles",
+  "version": "${version}",
+  "name": "PvP Styles",
+  "description": "Taste P druecken, PvP-Texturen waehlen, anwenden. Funktioniert ueber ein automatisch erzeugtes Resource Pack.",
+  "environment": "client",
+  "entrypoints": { "client": ["de.pvpstyles.PvpStylesClient"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
