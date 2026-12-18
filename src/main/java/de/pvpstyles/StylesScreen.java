@@ -86,7 +86,12 @@ public class StylesScreen extends Screen {
         String act = Config.applied.getOrDefault(target.id(), "vanilla");
         for (Tile t : tiles) {
             c.fill(t.x + 3, t.y + 3, t.x + t.w - 3, t.y + 12, t.s.accent);
-            if (t.s.id.equals(sel)) c.drawBorder(t.x, t.y, t.w, t.h, ACCENT);
+            if (t.s.id.equals(sel)) {
+                c.fill(t.x, t.y, t.x + t.w, t.y + 1, ACCENT);
+                c.fill(t.x, t.y + t.h - 1, t.x + t.w, t.y + t.h, ACCENT);
+                c.fill(t.x, t.y, t.x + 1, t.y + t.h, ACCENT);
+                c.fill(t.x + t.w - 1, t.y, t.x + t.w, t.y + t.h, ACCENT);
+            }
             if (t.s.id.equals(act)) c.fill(t.x + t.w - 8, t.y + t.h - 8, t.x + t.w - 3, t.y + t.h - 3, OK);
         }
         int rx = L + W - 128;
