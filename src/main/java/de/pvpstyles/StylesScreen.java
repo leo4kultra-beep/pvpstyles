@@ -89,7 +89,12 @@ public class StylesScreen extends Screen {
             c.fill(t.x + 3, t.y + 3, t.x + t.w - 3, t.y + 5, t.s.accent);
             c.drawItem(new ItemStack(t.target.icon()), t.x + 8, t.y + 17);
             c.drawTextWithShadow(textRenderer, Text.literal(t.s.name), t.x + 30, t.y + 27, 0xFFFFFFFF);
-            if (t.s.id.equals(sel)) c.drawBorder(t.x, t.y, t.w, t.h, ACCENT);
+            if (t.s.id.equals(sel)) {
+                c.fill(t.x, t.y, t.x + t.w, t.y + 1, ACCENT);
+                c.fill(t.x, t.y + t.h - 1, t.x + t.w, t.y + t.h, ACCENT);
+                c.fill(t.x, t.y, t.x + 1, t.y + t.h, ACCENT);
+                c.fill(t.x + t.w - 1, t.y, t.x + t.w, t.y + t.h, ACCENT);
+            }
             if (t.s.id.equals(act)) c.fill(t.x + t.w - 8, t.y + t.h - 8, t.x + t.w - 3, t.y + t.h - 3, OK);
         }
         int rx = L + W - 150;
